@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>Todo List</title>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<style>
+    body {
+  background-color: #e0f7fa;
+}
+
+h1 {
+  color: #00796b;
+  text-align: center;
+}
+
+.main_todo_div {
+  background-color: white;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  width: 300px;
+}
+
+.deleteBtn {
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+</style>
+<body>
+    <h1>Todo List</h1>
+
+    <form>
+        <div>
+            <input type="text" id="inputValue" placeholder="Enter todo" />
+            <button class="btn">Add Todo</button>
+        </div>
+
+        <section class="todo-list-elem">
+            <ul></ul>
+        </section>
+    </form>
+
+    <script>
+        const mainTodoElem = document.querySelector(".todo-list-elem ul");
+        const inputValue = document.getElementById("inputValue");
+        let localTodoList=[];
+
+        const addTodoList = (e) => {
+            e.preventDefault();
+            const TodoListValue=inputValue.value.trim();
+
+            localTodoList=[...new Set(localTodoList)];
+            localTodoList.push(TodoListValue);
+            console.log(localTodoList);
+            localStorage.setItem("youtubeTodoList",JSON.stringify(localTodoList));
+
+            if (inputValue.value.trim() === "") return;
+            const divElement = document.createElement("li");
+            divElement.classList.add("main_todo_div");
+            divElement.innerHTML = `${inputValue.value} <button class="deleteBtn">Delete</button>`;
+
+            mainTodoElem.append(divElement);
+            inputValue.value = "";
+
+            divElement.querySelector(".deleteBtn").addEventListener("click", () => {
+                divElement.remove();
+            });
+        };
+
+        document.querySelector(".btn").addEventListener("click", addTodoList);
+    </script>
+</body>
+</html>
